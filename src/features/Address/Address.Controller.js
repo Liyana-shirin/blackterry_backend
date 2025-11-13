@@ -1,0 +1,108 @@
+const Address = require('./AddressModel');
+const jwtVerify = require ('../../Middleware/jwtMiddleware')
+
+// Add a new address
+exports.addAddress = async (req, res) => {
+  try {
+    const { userId}  = req.user;
+    const {
+    
+      firstName,
+      lastName,
+      number,
+      address,
+      area,
+      landmark,
+      pincode,
+      city,
+      state,
+      country,
+      addressType,
+      defaultAddress,
+    }= req.body;
+
+    if (defaultAddress) {
+      await Address.updateMany({ userId }, { defaultAddress: false });
+    }
+
+    const newAddress = new Address({
+      userId,
+      firstName,
+      lastName,
+      number,
+      address,
+      area,
+      landmark,
+      pincode,
+      city,
+      state,
+      country,
+      addressType,
+      defaultAddress: !!defaultAddress, 
+    });
+
+    await newAddress.save();
+    res.status(201).json({ message: "Address added successfully", address: newAddress });
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+};
+
+
+// Get all addresses for a user
+exports.getAddressesByUserId = async (req, res) => {
+  try {
+    const { userId } = req.params;
+    const addresses = await Address.find({ userId })
+    .sort({createdAt: -1});
+
+    if (!addresses || addresses.length === 0) {
+      return res.status(404).json({ message: "No addresses found for this user" });
+    }
+
+    res.status(200).json(addresses);
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+};
+
+// Update an address by ID
+exports.updateAddress = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { ...updatedData } = req.body;
+
+    const address = await Address.findById(id);
+    if (!address) {
+      return res.status(404).json({ message: "Address not found" });
+    }
+
+    const updatedAddress = await Address.findByIdAndUpdate(
+      id,
+      { ...updatedData }, 
+      { new: true }
+    );
+
+    res.status(200).json({ message: "Address updated successfully", address: updatedAddress });
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+};
+
+
+// Delete an address by ID
+exports.deleteAddress = async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    const address = await Address.findByIdAndDelete(id);
+
+    if (!address) {
+      return res.status(404).json({ message: "Address not found" });
+    }
+
+    res.status(200).json({ message: "Address deleted successfully" });
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+};
