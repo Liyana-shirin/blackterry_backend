@@ -1,27 +1,22 @@
 const express = require('express');
 const router = express.Router();
-const textSliderController = require('./textsliderController');
-const jwtVerify = require('../../Middleware/jwtMiddleware');
+const textSliderController = require ('./textsliderController');
+const jwtVerify = require ('../../Middleware/jwtMiddleware');
 
 // Create new carousel
-router
-.route('/')
-.get(textSliderController.getTextSliders)
-.post(
-  jwtVerify(['admin']),
-  textSliderController.createTextSlider
-);
+router.get("/",textSliderController.getTextSliders)
+router.post("/create",textSliderController.createTextSlider);
 
 
 // Update carousel
 router
 .route('/:id')
-.patch(
-  jwtVerify(['admin']),
+.patch( 
+  // jwtVerify(['admin']),
   textSliderController.updateTextSlider
 )
 .delete(
-     jwtVerify(['admin']),
+    //  jwtVerify(['admin']),
       textSliderController.deleteTextSlider);
 
 

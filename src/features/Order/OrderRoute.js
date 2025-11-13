@@ -10,7 +10,7 @@ router.get('/:orderId', jwtVerify(['user','admin']), orderController.getOrderByI
 router.post('/cancel/:orderId', jwtVerify(['user']), orderController.cancelOrder)
 router.post('/return/:orderId', jwtVerify(['user']), orderController.requestReturn)
 router.get('/', jwtVerify(['admin']), orderController.getAllOrders)
-router.patch('/update/:orderId',/* jwtVerify(['admin']),*/ orderController.updateOrderStatus)
+router.patch('/update/:orderId', jwtVerify(['admin']), orderController.updateOrderStatus)
 router.delete('/delete/:orderId', jwtVerify(['admin']), orderController.deleteOrder)
 
 

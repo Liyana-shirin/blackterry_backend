@@ -1,5 +1,4 @@
-const textSlider = require('./textsliderModel')
-
+const TextSlider = require('./textsliderModel')
 exports.createTextSlider = async (req, res) => {
   try {
     const { title } = req.body;
@@ -9,6 +8,15 @@ exports.createTextSlider = async (req, res) => {
     res.status(201).json({ success: true, message: 'Text Slider created', data: saved });
   } catch (error) {
     res.status(500).json({ success: false, message: 'Failed to create Text Slider', error: error.message });
+  }
+};
+
+exports.getTextSliders = async (req, res) => {
+  try {
+    const textSliders = await TextSlider.find().sort({ createdAt: -1 });
+    res.status(200).json({ success: true, data: textSliders });
+  } catch (error) {
+    res.status(500).json({ success: false, message: 'Failed to fetch Text Sliders', error: error.message });
   }
 };
 

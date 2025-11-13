@@ -17,7 +17,15 @@ const checkoutRoutes =require('./features/Checkout/checkoutRoute');
 const orderRoutes= require ('./features/Order/OrderRoute')
 const addressRoute= require ('./features/Address/AddressRouter')
 const sizechartRoute= require ('./features/SizeChart/sizechartRouter')
-const reviewRoutes= require ('./features/Reviews/reviewRouter')
+const reviewRoutes= require ('./features/Review/reviewRouter');
+const textsliderRoutes= require ('./features/TextSlider/textSliderRouter')
+const profileRoute= require ('./features/Profile/ProfileRouter')
+const adminRoutes = require ('./features/Admin/adminRouter')
+const CarousalRoutes = require ('./features/Carousal/CarousalRouter')
+
+
+
+
 
 
 
@@ -31,6 +39,14 @@ app.use('/api/order',orderRoutes)
 app.use('/api/address',addressRoute)
 app.use('/api/sizechart',sizechartRoute)
 app.use('/api/review',reviewRoutes)
+app.use('/api/textslider',textsliderRoutes)
+app.use('/api/profile',profileRoute)
+app.use('/api/admin',adminRoutes)
+app.use('/api/carousal',CarousalRoutes)
+
+
+
+
 
 
 

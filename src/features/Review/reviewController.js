@@ -53,3 +53,18 @@ exports.getReviewsByProduct = async (req, res) => {
     res.status(500).json({ message: "Server error", error: error.message });
   }
 };
+
+exports.getAllReviews = async (req, res) => {
+
+  try {
+    const reviews = await Review.find()
+    .populate("userId", "name")
+    .populate("productId", "titile images")
+    .sort({createdAt:-1})
+    res.status(200).json(reviews);
+  } catch (error) {
+    res.status(500).json({ message: "Server error", error: error.message });
+  }
+};
+
+
