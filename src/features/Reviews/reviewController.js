@@ -1,10 +1,11 @@
-const Review = require("./reviewModel");
-const Order = require(".././orders/orderModel");
-const Product = require(".././Product/ProductModel");
+const Review = require ("./reviewModel");
+const Order = require("../Order/OrderModel");
+const Product = require("../Product/ProductModel");
 
 // Add Review
 exports.addReview = async (req, res) => {
-  const { userId, productId, rating, message } = req.body;
+  const userId = req.user.userId;
+  const {  productId, rating, message } = req.body;
     const image = req.file?.filename || null;
 
 

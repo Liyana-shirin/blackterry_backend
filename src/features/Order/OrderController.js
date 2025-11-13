@@ -142,13 +142,13 @@ exports.placeOrder = async (req, res) => {
 // 🧾 GET USER ORDERS
 exports.getUserOrders = async (req, res) => {
   try {
-    const { userId } = req.body;
+    const userId = req.user.userId;
 
     const orders = await Order.find({ userId })
       .sort({ createdAt: -1 })
       .populate({
         path: 'products.productId',
-        model: 'Product',
+        model: 'product',
         select: 'title offerPrice description images',
       });
 

@@ -17,6 +17,8 @@ const checkoutRoutes =require('./features/Checkout/checkoutRoute');
 const orderRoutes= require ('./features/Order/OrderRoute')
 const addressRoute= require ('./features/Address/AddressRouter')
 const sizechartRoute= require ('./features/SizeChart/sizechartRouter')
+const reviewRoutes= require ('./features/Reviews/reviewRouter')
+
 
 
 // routerl
@@ -28,6 +30,8 @@ app.use('/api/checkout',checkoutRoutes)
 app.use('/api/order',orderRoutes)
 app.use('/api/address',addressRoute)
 app.use('/api/sizechart',sizechartRoute)
+app.use('/api/review',reviewRoutes)
+
 
 
 
